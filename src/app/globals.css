@@ -434,7 +434,7 @@ h2 {
 }
 @media (max-width: 420px) {
   .brand-name {
-    font-size: 1.05rem;
+    font-size: .9rem;
   }
   .brand-sub {
     font-size: 0.8rem;
