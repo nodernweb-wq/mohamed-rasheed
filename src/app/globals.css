@@ -1462,3 +1462,77 @@ dialog.modal::backdrop {
 [dir="rtl"] .hero-frame img {
   object-position: 50% 12%;
 }
+
+.reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.reviews-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.reviews-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.reviews-controls button:hover {
+  background: var(--accent, #16804a);
+  color: white;
+}
+
+.rev-grid {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 5px 2px 20px;
+  list-style: none;
+  margin: 0;
+  direction: inherit;
+}
+
+.rev-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.rev-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 900px) {
+  .rev-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-header {
+    align-items: center;
+  }
+
+  .rev-card {
+    flex-basis: 85%;
+  }
+
+  .reviews-controls button {
+    width: 38px;
+    height: 38px;
+  }
+}
