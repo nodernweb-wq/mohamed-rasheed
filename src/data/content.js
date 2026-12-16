@@ -129,6 +129,27 @@ const content = {
     switchAria: t("Switch to Arabic", "Switch to English"),
   },
 
+  // ───────────── 2.5) الروبوت المساعد (Assistant) ─────────────
+  // enabled: false = الروبوت يختفي من الموقع خالص. كل خيار بيوجّه الزائر لسكشن.
+  assistant: {
+    enabled: true,
+    greeting: t("Hi! What would you like to know?", "أهلاً! محتاج تعرف إيه؟"),
+    title: t("How can I help?", "أقدر أساعدك إزاي؟"),
+    intro: t("Pick a topic and I'll take you there.", "اختار موضوع وأنا أوصّلك له."),
+    options: [
+      { label: t("Browse the courses", "تصفّح الكورسات"), href: "#courses" },
+      { label: t("Who the courses are for", "الكورسات لمين؟"), href: "#who" },
+      { label: t("Foundation Diploma", "دبلومة التأهيل الجامعي"), href: "#diploma" },
+      { label: t("How it works", "إزاي بنشتغل؟"), href: "#how" },
+      { label: t("Student reviews", "آراء الطلاب"), href: "#reviews" },
+      { label: t("Frequently asked questions", "الأسئلة الشائعة"), href: "#faq" },
+      { label: t("Book via WhatsApp", "احجز عبر واتساب"), href: "#contact" },
+    ],
+    openLabel: t("Open the assistant", "افتح المساعد"),
+    closeLabel: t("Close", "إغلاق"),
+    dragHint: t("Drag me anywhere", "اسحبني لأي مكان"),
+  },
+
   // ───────────── 3) Header + Footer ─────────────
   nav: {
     links: [

@@ -5,6 +5,7 @@ import { buildJsonLd } from "@/lib/page-ld";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Assistant from "@/components/Assistant";
 import JsonLd from "@/components/JsonLd";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -36,6 +37,7 @@ export default async function SitePage({ lang }) {
         <Contact c={c} />
       </main>
       <Footer c={c} />
+      {c.assistant?.enabled ? <Assistant a={c.assistant} /> : null}
     </>
   );
 }

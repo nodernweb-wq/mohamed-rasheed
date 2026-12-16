@@ -138,6 +138,11 @@ function SimpleField({ f, value, onChange }) {
       </div>
     );
   }
+  if (f.type === "bool") {
+    return (
+      <div className="field"><label className="chk big"><input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} /> {f.label}</label>{f.hint ? <small className="hint">{f.hint}</small> : null}</div>
+    );
+  }
   if (f.type === "yt") {
     return (
       <div className="field"><Label hint={f.hint}>{f.label}</Label>

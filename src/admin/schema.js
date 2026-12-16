@@ -68,6 +68,29 @@ export const SECTIONS = [
     ],
   },
   {
+    id: "assistant",
+    title: "الروبوت المساعد",
+    icon: "🤖",
+    desc: "روبوت صغير بيساعد الزائر يوصل للسكشن اللي عايزه (تقدر توقّفه)",
+    keys: ["assistant"],
+    fields: [{ key: "assistant", type: "obj", fields: [
+      { key: "enabled", type: "bool", label: "إظهار الروبوت في الموقع", hint: "لو شيلت العلامة الروبوت بيختفي من الموقع خالص" },
+      { key: "greeting", type: "t", label: "الجملة اللي بتظهر جنب الروبوت أول ما الزائر يفتح" },
+      { key: "title", type: "t", label: "عنوان النافذة" },
+      { key: "intro", type: "t", label: "جملة تحت العنوان" },
+      { key: "options", type: "list", label: "الاختيارات (كل واحد بيوديه لسكشن)", addLabel: "إضافة اختيار", itemTitle: (o) => o.label?.ar || o.label?.en || "اختيار جديد",
+        blank: () => ({ label: blankT(), href: "#courses" }),
+        fields: [
+          { key: "label", type: "t", label: "النص" },
+          { key: "href", type: "select", label: "يوديه لأنهي سكشن؟", options: [
+            { value: "#top", label: "أول الصفحة" }, { value: "#courses", label: "الكورسات" }, { value: "#who", label: "من أُدرّس لهم" },
+            { value: "#diploma", label: "دبلومة التأهيل" }, { value: "#about", label: "نبذة عني" }, { value: "#how", label: "كيف نعمل" },
+            { value: "#reviews", label: "آراء الطلاب" }, { value: "#faq", label: "الأسئلة الشائعة" }, { value: "#contact", label: "التواصل" },
+          ] },
+        ] },
+    ] }],
+  },
+  {
     id: "menu",
     title: "القائمة والفوتر",
     icon: "🧭",

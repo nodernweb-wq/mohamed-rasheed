@@ -1,7 +1,7 @@
 export default function How({ c }) {
   const h = c.how;
   return (
-    <section className="section" aria-labelledby="how-title">
+    <section id="how" className="section" aria-labelledby="how-title">
       <div className="container">
         <p className="eyebrow">{h.eyebrow}</p>
         <h2 id="how-title">{h.title}</h2>

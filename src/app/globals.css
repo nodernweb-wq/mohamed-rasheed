@@ -434,7 +434,7 @@ h2 {
 }
 @media (max-width: 420px) {
   .brand-name {
-    font-size: .9rem;
+    font-size: 1.05rem;
   }
   .brand-sub {
     font-size: 0.8rem;
@@ -1463,76 +1463,160 @@ dialog.modal::backdrop {
   object-position: 50% 12%;
 }
 
-.reviews-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 24px;
-  margin-bottom: 32px;
+/* ═════════════ الروبوت المساعد ═════════════ */
+.bot {
+  position: fixed;
+  z-index: 90;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  width: 64px;
+  height: 64px;
 }
-
-.reviews-controls {
-  display: flex;
-  gap: 10px;
-}
-
-.reviews-controls button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border, #ddd);
+.bot-btn {
+  display: block;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: 0.3s ease;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(154 47 10 / 0.35), 0 0 0 3px var(--gold);
+  cursor: grab;
+  touch-action: none; /* السحب بالإصبع من غير ما الصفحة تتحرك */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: bot-float 3.4s ease-in-out infinite;
 }
-
-.reviews-controls button:hover {
-  background: var(--accent, #16804a);
-  color: white;
+.bot-btn:active {
+  cursor: grabbing;
 }
-
-.rev-grid {
+.bot-btn:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+.bot-svg {
+  display: block;
+  pointer-events: none;
+}
+.bot-eyes {
+  transform-origin: 32px 30px;
+  animation: bot-blink 4.5s infinite;
+}
+.bot-bubble,
+.bot-panel {
+  position: absolute;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgb(60 30 10 / 0.2);
+  color: var(--ink);
+}
+.bot.above .bot-bubble,
+.bot.above .bot-panel {
+  bottom: calc(100% + 12px);
+}
+.bot.below .bot-bubble,
+.bot.below .bot-panel {
+  top: calc(100% + 12px);
+}
+.bot-bubble {
+  width: max-content;
+  max-width: min(220px, calc(100vw - 32px));
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: bot-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.bot.to-left .bot-bubble {
+  right: 0;
+}
+.bot.to-right .bot-bubble {
+  left: 0;
+}
+.bot-panel {
+  max-height: calc(100svh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  animation: bot-pop 0.25s ease-out both;
+}
+.bot-head {
   display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 5px 2px 20px;
-  list-style: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.bot-head strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.bot-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.bot-x {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--sand);
+  cursor: pointer;
+}
+.bot-panel ul {
+  display: grid;
+  gap: 6px;
   margin: 0;
-  direction: inherit;
+  padding: 0;
+  list-style: none;
 }
-
-.rev-grid::-webkit-scrollbar {
-  display: none;
+.bot-panel li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--sand-line);
+  border-radius: 12px;
+  background: var(--sand);
+  font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
-
-.rev-card {
-  flex: 0 0 calc((100% - 48px) / 3);
-  min-width: 0;
-  scroll-snap-align: start;
+.bot-panel li a:hover {
+  border-color: var(--brand);
+  background: #fff;
 }
-
-@media (max-width: 900px) {
-  .rev-card {
-    flex-basis: calc((100% - 24px) / 2);
-  }
+.bot-panel li a i {
+  color: var(--brand);
+  font-style: normal;
+  font-size: 1.3rem;
 }
-
-@media (max-width: 600px) {
-  .reviews-header {
-    align-items: center;
-  }
-
-  .rev-card {
-    flex-basis: 85%;
-  }
-
-  .reviews-controls button {
-    width: 38px;
-    height: 38px;
-  }
+[dir="rtl"] .bot-panel li a i {
+  transform: scaleX(-1);
+}
+.bot-hint {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+@keyframes bot-float {
+  50% { transform: translateY(-5px); }
+}
+@keyframes bot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes bot-pop {
+  from { opacity: 0; transform: scale(0.85); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-btn, .bot-eyes, .bot-bubble, .bot-panel { animation: none; }
 }
